@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f1e8" />
+    <meta
+      name="description"
+      content="Agenda cultural de Bilbao: conciertos, exposiciones, teatro, talleres y planes gratuitos. Datos abiertos del Ayuntamiento de Bilbao."
+    />
+    <title>Bilbao Agenda — La agenda cultural de Bilbao</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#agenda">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="./">
+          <span class="brand__mark" aria-hidden="true">B</span>
+          <span class="brand__name">Bilbao Agenda</span>
+        </a>
+        <p class="site-header__note" id="data-updated">Agenda cultural de Bilbao</p>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <p class="eyebrow">
+              <span class="eyebrow__dot" aria-hidden="true"></span>
+              Cultura · Bilbao
+            </p>
+            <h1 class="hero__title" id="hero-title">
+              La agenda cultural<br />
+              <em>de Bilbao</em>.
+            </h1>
+            <p class="hero__lead">
+              Conciertos, exposiciones, teatro y planes gratuitos. Todo lo que ocurre en la
+              ciudad, ordenado para que solo tengas que elegir.
+            </p>
+            <div class="hero__meta">
+              <time id="hero-date">Cargando fecha…</time>
+              <span class="hero__meta-sep" aria-hidden="true">·</span>
+              <a
+                class="hero__meta-link"
+                href="https://www.bilbao.eus/opendata/es/catalogo/dato-agenda-cultural"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Fuente oficial
+              </a>
+            </div>
+          </div>
+
+          <aside class="today-card" aria-labelledby="today-card-title">
+            <p class="today-card__eyebrow" id="today-card-title">Hoy en Bilbao</p>
+            <div class="today-card__date" aria-hidden="true">
+              <span class="today-card__day" id="today-day">—</span>
+              <span class="today-card__month" id="today-month">—</span>
+            </div>
+            <p class="today-card__weekday" id="today-weekday">Cargando…</p>
+            <p class="today-card__count" id="today-count">Preparando la agenda</p>
+            <p class="today-card__hint">
+              Una selección de la agenda municipal, actualizada a diario.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <nav class="period-nav" aria-label="Filtrar por periodo">
+        <div class="container period-nav__inner">
+          <div class="period-tabs" id="period-tabs">
+            <button class="period-tab" type="button" data-period="hoy" aria-pressed="true">
+              Hoy <span class="period-tab__count" data-count="hoy">0</span>
+            </button>
+            <button class="period-tab" type="button" data-period="semana" aria-pressed="false">
+              <span class="period-tab__label period-tab__label--full">Esta semana</span>
+              <span class="period-tab__label period-tab__label--short" aria-hidden="true">Semana</span>
+              <span class="period-tab__count" data-count="semana">0</span>
+            </button>
+            <button class="period-tab" type="button" data-period="proximos" aria-pressed="false">
+              Próximos <span class="period-tab__count" data-count="proximos">0</span>
+            </button>
+            <button class="period-tab" type="button" data-period="en-curso" aria-pressed="false">
+              En curso <span class="period-tab__count" data-count="en-curso">0</span>
+            </button>
+          </div>
+          <p class="results-count" id="results-count" aria-live="polite">Cargando planes…</p>
+        </div>
+      </nav>
+
+      <section class="agenda" id="agenda" aria-labelledby="agenda-title" aria-busy="true">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="section-heading__eyebrow">Selección diaria</p>
+              <h2 id="agenda-title">La agenda</h2>
+            </div>
+            <p class="section-heading__subtitle" id="agenda-subtitle">
+              Planes para hoy en Bilbao
+            </p>
+          </div>
+
+          <div class="agenda-content" id="agenda-content">
+            <div class="skeleton-grid" aria-hidden="true">
+              <div class="skeleton-card">
+                <span class="skeleton-block skeleton-block--date"></span>
+                <span class="skeleton-block skeleton-block--title"></span>
+                <span class="skeleton-block skeleton-block--line"></span>
+                <span class="skeleton-block skeleton-block--line short"></span>
+              </div>
+              <div class="skeleton-card">
+                <span class="skeleton-block skeleton-block--date"></span>
+                <span class="skeleton-block skeleton-block--title"></span>
+                <span class="skeleton-block skeleton-block--line"></span>
+                <span class="skeleton-block skeleton-block--line short"></span>
+              </div>
+              <div class="skeleton-card">
+                <span class="skeleton-block skeleton-block--date"></span>
+                <span class="skeleton-block skeleton-block--title"></span>
+                <span class="skeleton-block skeleton-block--line"></span>
+                <span class="skeleton-block skeleton-block--line short"></span>
+              </div>
+              <div class="skeleton-card">
+                <span class="skeleton-block skeleton-block--date"></span>
+                <span class="skeleton-block skeleton-block--title"></span>
+                <span class="skeleton-block skeleton-block--line"></span>
+                <span class="skeleton-block skeleton-block--line short"></span>
+              </div>
+              <div class="skeleton-card">
+                <span class="skeleton-block skeleton-block--date"></span>
+                <span class="skeleton-block skeleton-block--title"></span>
+                <span class="skeleton-block skeleton-block--line"></span>
+                <span class="skeleton-block skeleton-block--line short"></span>
+              </div>
+              <div class="skeleton-card">
+                <span class="skeleton-block skeleton-block--date"></span>
+                <span class="skeleton-block skeleton-block--title"></span>
+                <span class="skeleton-block skeleton-block--line"></span>
+                <span class="skeleton-block skeleton-block--line short"></span>
+              </div>
+            </div>
+            <p class="sr-only">Cargando la agenda cultural de Bilbao…</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__grid">
+        <div>
+          <p class="site-footer__brand">Bilbao Agenda</p>
+          <p class="site-footer__text">
+            Un proyecto independiente construido a partir de los datos abiertos del
+            Ayuntamiento de Bilbao.
+          </p>
+        </div>
+        <div class="site-footer__meta">
+          <a
+            href="https://www.bilbao.eus/opendata/es/catalogo/dato-agenda-cultural"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Agenda Municipal de Bilbao
+          </a>
+          <a
+            href="https://creativecommons.org/licenses/by/3.0/es/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Licencia CC BY 3.0 ES
+          </a>
+          <p id="footer-updated">Datos pendientes de cargar</p>
+        </div>
+      </div>
+    </footer>
+
+    <noscript>
+      <p class="noscript">
+        Esta agenda necesita JavaScript para mostrar los eventos. Puedes consultar la
+        información oficial en bilbao.eus.
+      </p>
+    </noscript>
+
+    <script type="module" src="assets/js/app.js"></script>
+  </body>
+</html>

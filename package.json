@@ -10,7 +10,7 @@
   "scripts": {
     "data:update": "node scripts/update-data.mjs",
     "data:update:local": "node scripts/update-data.mjs --file EventosInfoBilbao.json",
-    "test": "node --test scripts/normalize.test.mjs",
+    "test": "node --test scripts/normalize.test.mjs scripts/frontend.test.mjs",
     "serve": "python3 -m http.server 8000"
   }
 }

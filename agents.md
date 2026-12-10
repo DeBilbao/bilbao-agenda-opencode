@@ -55,17 +55,17 @@ El agente debe trabajar por fases y no saltar a la fase siguiente sin cerrar la 
 - Añadir pruebas con `node:test` para las funciones críticas: fechas, horas, etiquetas, distritos, títulos y detección de actividades de larga duración.
 - Validar el resultado contra los 30 eventos actuales.
 
-### Fase 2 — Shell y sistema visual
+### Fase 2 — Shell, sistema visual y listado base
 - Crear `index.html`, `assets/css/` y `assets/js/`.
 - Implementar tokens de diseño, tipografía, layout, cabecera, navegación de periodos y pie.
+- Renderizar las tarjetas de evento agrupadas por día.
+- Implementar las pestañas Hoy / Esta semana / Próximos / En curso y su sincronización básica con la URL.
 - Incluir estados de carga, error y lista vacía desde el principio.
 
-### Fase 3 — Listado y filtros
-- Renderizar tarjetas de evento.
-- Implementar pestañas Hoy / Esta semana / Próximos / En curso.
+### Fase 3 — Filtros
 - Implementar filtros combinables por tipo, distrito y precio.
-- Sincronizar el estado con la URL.
 - Mostrar contador de resultados y botón de limpiar filtros.
+- Sincronizar el estado de los filtros con la URL.
 
 ### Fase 4 — Ficha de detalle
 - Implementar modal accesible con `<dialog>`.
