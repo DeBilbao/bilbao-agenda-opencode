@@ -22,3 +22,6 @@ yarn-error.log*
 # Temporales
 *.tmp
 *.log
+
+# Copias diarias del feed (se generan en local)
+data/source/

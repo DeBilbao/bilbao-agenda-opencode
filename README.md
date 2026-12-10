@@ -2,7 +2,7 @@
 
 Agenda cultural de Bilbao construida a partir de los datos abiertos del Ayuntamiento.
 
-> **Estado:** fase de definición. La web todavía no está implementada. Este repositorio contiene la especificación del producto, el encargo para el agente de desarrollo y una copia del feed original.
+> **Estado:** fase 1 completada. La capa de datos ya descarga, normaliza y valida el feed oficial. La interfaz web todavía no está implementada.
 
 ## Objetivo
 
@@ -29,14 +29,39 @@ Convertir la Agenda Municipal de Bilbao en una experiencia editorial clara, atra
 ├── EventosInfoBilbao.json   # Copia de referencia del feed
 ├── agents.md                # Encargo para el agente
 ├── specs.md                 # Especificación del producto
+├── package.json             # Scripts de datos y pruebas
+├── data/
+│   └── agenda.json          # Feed normalizado que consumirá la web
+├── scripts/
+│   ├── normalize.mjs        # Funciones puras de normalización
+│   ├── normalize.test.mjs   # Pruebas con Node Test Runner
+│   └── update-data.mjs      # Descarga, valida y genera data/agenda.json
 └── README.md
 ```
 
-La estructura objetivo de la aplicación se detalla en [`specs.md`](specs.md).
+La estructura objetivo completa se detalla en [`specs.md`](specs.md).
+
+## Capa de datos
+
+El script descarga el feed oficial, limpia el JSON no estricto, decodifica entidades HTML, normaliza fechas y horas, clasifica actividades de larga duración y valida el resultado antes de escribir.
+
+```bash
+# Requiere Node.js 20+
+npm run data:update        # Descarga el feed oficial
+npm run data:update:local  # Usa EventosInfoBilbao.json como entrada
+npm test                   # Ejecuta las pruebas de normalización
+```
+
+Salida:
+
+- `data/agenda.json` — datos normalizados que consumirá la web.
+- `data/source/agenda-YYYY-MM-DD.json` — copia del feed descargado (ignorada por Git).
+
+Si la descarga o la validación fallan, el script termina con error y **no sobrescribe** el `data/agenda.json` anterior.
 
 ## Próximos pasos
 
-1. Crear el script de normalización y generar `data/agenda.json`.
+1. ~~Crear el script de normalización y generar `data/agenda.json`.~~ ✅
 2. Construir el shell visual y el listado de eventos.
 3. Implementar pestañas, filtros y ficha de detalle.
 4. Revisar responsive, accesibilidad y rendimiento.
@@ -44,6 +69,8 @@ La estructura objetivo de la aplicación se detalla en [`specs.md`](specs.md).
 ## Desarrollo local (previsto)
 
 ```bash
+npm run serve
+# o
 python3 -m http.server 8000
 ```
 

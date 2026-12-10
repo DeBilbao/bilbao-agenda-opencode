@@ -1,0 +1,16 @@
+{
+  "name": "bilbao-agenda",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Agenda cultural de Bilbao basada en los datos abiertos del Ayuntamiento.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "data:update": "node scripts/update-data.mjs",
+    "data:update:local": "node scripts/update-data.mjs --file EventosInfoBilbao.json",
+    "test": "node --test scripts/normalize.test.mjs",
+    "serve": "python3 -m http.server 8000"
+  }
+}
